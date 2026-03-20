@@ -1,0 +1,1 @@
+"D20 Dice (W20 Würfel) 3D model [FREE]" (https://skfb.ly/onUnH) by VertexDon is licensed under Creative Commons Attribution-ShareAlike (http://creativecommons.org/licenses/by-sa/4.0/).
