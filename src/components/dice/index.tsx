@@ -38,6 +38,11 @@ const BOUNCE_ACTIVITY_MAX_Y = 26;
 const BOUNCE_ACTIVITY_MIN_ABS_VY = 14;
 const BOUNCE_ACTIVITY_MIN_HORIZONTAL_SPEED = 28;
 
+/** Extra tumble torque (impulse scale per second) while restitution decay has not started yet. */
+const PRE_DECAY_RANDOM_TORQUE_SCALE = 95;
+/** Min linear speed (world units/s) to qualify for chaos spin when not in the low “bounce band”. */
+const PRE_DECAY_CHAOS_MIN_SPEED = 14;
+
 function applyRestitutionToDiceColliders(body: RapierRigidBody, restitution: number) {
     const n = body.numColliders();
     for (let i = 0; i < n; i++) {
@@ -185,6 +190,21 @@ export function Dice(props: DiceProps) {
             DICE_RESTITUTION_MAX +
             (DICE_RESTITUTION_MIN - DICE_RESTITUTION_MAX) * t;
         applyRestitutionToDiceColliders(body, rest);
+
+        const speed = Math.hypot(lv.x, lv.y, lv.z);
+        const chaosMotion =
+            bounceLike || speed > PRE_DECAY_CHAOS_MIN_SPEED;
+        if (overGrace === 0 && chaosMotion) {
+            const impulse = PRE_DECAY_RANDOM_TORQUE_SCALE * delta;
+            body.applyTorqueImpulse(
+                {
+                    x: (Math.random() * 2 - 1) * impulse,
+                    y: (Math.random() * 2 - 1) * impulse,
+                    z: (Math.random() * 2 - 1) * impulse,
+                },
+                true,
+            );
+        }
     });
 
     useEffect(() => {
