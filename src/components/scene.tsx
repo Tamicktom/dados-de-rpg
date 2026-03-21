@@ -1,7 +1,8 @@
 //* Libraries imports
-import { Suspense } from 'react';
+import { Suspense, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { DoubleSide } from 'three';
+import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 
 //* Components imports
 import { OrbitControls } from '@react-three/drei';
@@ -10,17 +11,19 @@ import { Dice } from './dice';
 
 
 export default function Scene() {
+    const orbitControlsRef = useRef<OrbitControlsImpl | null>(null);
+
     return (
         <Canvas camera={{ position: [0, 75, 100], fov: 45, near: 0.1, far: 1000, rotation: [-0.5, 0, 0] }}>
             <Suspense fallback={null}>
                 <Physics gravity={[0, -300, 0]} debug>
-                    <OrbitControls />
-                    <Dice />
+                    <OrbitControls ref={orbitControlsRef} />
+                    <Dice orbitControlsRef={orbitControlsRef} />
 
-                    <Wall position={[0, 15, -25]} rotation={[0, 0, 0]} />
-                    <Wall position={[-25, 15, 0]} rotation={[0, Math.PI / 2, 0]} />
-                    <Wall position={[25, 15, 0]} rotation={[0, Math.PI / 2, 0]} />
-                    <Wall position={[0, 15, 25]} rotation={[0, 0, 0]} />
+                    <Wall position={[0, 35, -50]} rotation={[0, 0, 0]} />
+                    <Wall position={[-50, 35, 0]} rotation={[0, Math.PI / 2, 0]} />
+                    <Wall position={[50, 35, 0]} rotation={[0, Math.PI / 2, 0]} />
+                    <Wall position={[0, 35, 50]} rotation={[0, 0, 0]} />
 
                     <ambientLight intensity={1} />
                     <directionalLight position={[1, 1, 1]} intensity={1} />
@@ -28,11 +31,11 @@ export default function Scene() {
                     <RigidBody type="fixed" position={[0, -10, 0]}>
                         <CuboidCollider
                             args={[5000, 0.5, 5000]}
-                            restitution={0.5}
-                            friction={0.45}
+                            restitution={0.82}
+                            friction={0.35}
                         />
                         <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow scale={1}>
-                            <planeGeometry args={[50, 50]} />
+                            <planeGeometry args={[100, 100]} />
                             <meshStandardMaterial color="white" side={DoubleSide} />
                         </mesh>
                     </RigidBody>
@@ -51,7 +54,7 @@ function Wall(props: WallProps) {
     return (
         <RigidBody type="fixed" position={props.position} restitution={1} friction={0.45}>
             <mesh rotation={props.rotation} scale={1}>
-                <planeGeometry args={[50, 50]} />
+                <planeGeometry args={[100, 100]} />
                 <meshStandardMaterial color="orange" wireframe wireframeLinewidth={2} />
             </mesh>
         </RigidBody>
