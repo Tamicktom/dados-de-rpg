@@ -1,11 +1,12 @@
 //* Libraries imports
-import './App.css'
+
+//* Components imports
+import Scene from './components/scene';
+
 
 export default function App() {
   return (
-    <div>
-      <h1>Hello World</h1>
-    </div>
+    <Scene />
   )
 }
 
