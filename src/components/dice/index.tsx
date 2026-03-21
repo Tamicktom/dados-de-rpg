@@ -6,7 +6,7 @@ import { RigidBody } from "@react-three/rapier";
 //* Assets imports
 const DICE_URL = "/dice.glb";
 /** Escala do modelo GLB em relação à cena (ajuste se ainda parecer grande/pequeno). */
-const DICE_SCALE = 0.15;
+const DICE_SCALE = 0.1;
 
 export function Dice() {
     const gltf = useGLTF(DICE_URL);
@@ -16,10 +16,10 @@ export function Dice() {
         <RigidBody
             colliders="hull"
             position={[0, 50, 0]}
-            restitution={0.85}
-            friction={0.45}
+            restitution={0.3}
+            friction={0.8}
             linearDamping={0.04}
-            angularDamping={0.2}
+            angularDamping={0.5}
         >
             <group scale={DICE_SCALE}>
                 <primitive object={clonedScene} castShadow receiveShadow />

@@ -13,14 +13,14 @@ export default function Scene() {
     return (
         <Canvas camera={{ position: [0, 0, 100] }}>
             <Suspense fallback={null}>
-                <Physics gravity={[0, -45, 0]}>
+                <Physics gravity={[0, -100, 0]}>
                     <OrbitControls />
                     <Dice />
 
                     <ambientLight intensity={1} />
                     <directionalLight position={[1, 1, 1]} intensity={1} />
 
-                    <RigidBody type="fixed" position={[0, -100, 0]}>
+                    <RigidBody type="fixed" position={[0, -10, 0]}>
                         <CuboidCollider
                             args={[5000, 0.5, 5000]}
                             restitution={0.85}
