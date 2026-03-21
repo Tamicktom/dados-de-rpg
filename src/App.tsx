@@ -6,7 +6,9 @@ import Scene from './components/scene';
 
 export default function App() {
   return (
-    <Scene />
+    <div className='full'>
+      <Scene />
+    </div>
   )
 }
 

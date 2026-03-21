@@ -8,9 +8,12 @@ import { Dice } from './dice';
 
 export default function Scene() {
     return (
-        <Canvas>
+        <Canvas camera={{ position: [0, 0, 100] }}>
             <OrbitControls />
             <Dice />
+
+            <ambientLight intensity={1} />
+            <directionalLight position={[1, 1, 1]} intensity={1} />
         </Canvas>
     );
 }
