@@ -5,7 +5,7 @@ import { DoubleSide } from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 
 //* Components imports
-import { OrbitControls } from '@react-three/drei';
+// import { OrbitControls } from '@react-three/drei';
 import { CuboidCollider, Physics, RigidBody } from '@react-three/rapier';
 import { Dice } from './dice';
 
@@ -17,7 +17,9 @@ export default function Scene() {
         <Canvas camera={{ position: [0, 75, 100], fov: 45, near: 0.1, far: 1000, rotation: [-0.5, 0, 0] }}>
             <Suspense fallback={null}>
                 <Physics gravity={[0, -300, 0]} debug>
-                    <OrbitControls ref={orbitControlsRef} />
+                    {/* <OrbitControls ref={orbitControlsRef} /> */}
+                    <Dice orbitControlsRef={orbitControlsRef} />
+                    <Dice orbitControlsRef={orbitControlsRef} />
                     <Dice orbitControlsRef={orbitControlsRef} />
 
                     <Wall position={[0, 35, -50]} rotation={[0, 0, 0]} />

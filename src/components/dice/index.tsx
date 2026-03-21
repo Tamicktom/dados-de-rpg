@@ -30,9 +30,9 @@ const DICE_RESTITUTION_MAX = 0.88;
 /** Restitution after full decay (still slightly soft; tune for “dead” bounce). */
 const DICE_RESTITUTION_MIN = 0.14;
 /** Accumulated seconds of bounce-like motion before decay begins. */
-const BOUNCE_QUIC_ACTIVITY_GRACE_SEC = 2;
+const BOUNCE_QUIC_ACTIVITY_GRACE_SEC = 1;
 /** Seconds to lerp from max to min restitution after the grace period. */
-const BOUNCE_RESTITUTION_DECAY_SEC = 2.5;
+const BOUNCE_RESTITUTION_DECAY_SEC = 1.5;
 /** Below this world Y we treat motion as bounce session (upper arena excluded). */
 const BOUNCE_ACTIVITY_MAX_Y = 26;
 const BOUNCE_ACTIVITY_MIN_ABS_VY = 14;
