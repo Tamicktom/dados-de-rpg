@@ -14,9 +14,9 @@ export default function Scene() {
     const orbitControlsRef = useRef<OrbitControlsImpl | null>(null);
 
     return (
-        <Canvas camera={{ position: [0, 75, 100], fov: 45, near: 0.1, far: 1000, rotation: [-0.5, 0, 0] }}>
+        <Canvas camera={{ position: [0, 80, 100], fov: 45, near: 0.1, far: 1000, rotation: [-0.75, 0, 0] }}>
             <Suspense fallback={null}>
-                <Physics gravity={[0, -300, 0]} debug>
+                <Physics gravity={[0, -300, 0]}>
                     {/* <OrbitControls ref={orbitControlsRef} /> */}
                     <Dice orbitControlsRef={orbitControlsRef} />
                     <Dice orbitControlsRef={orbitControlsRef} />
@@ -57,7 +57,14 @@ function Wall(props: WallProps) {
         <RigidBody type="fixed" position={props.position} restitution={1} friction={0.45}>
             <mesh rotation={props.rotation} scale={1}>
                 <planeGeometry args={[100, 100]} />
-                <meshStandardMaterial color="orange" wireframe wireframeLinewidth={2} />
+                <meshStandardMaterial
+                    color="white"
+                    opacity={0}
+                    transparent
+                    // color="orange"
+                    // wireframe
+                    // wireframeLinewidth={2}
+                />
             </mesh>
         </RigidBody>
     );
