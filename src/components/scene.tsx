@@ -11,9 +11,9 @@ import { Dice } from './dice';
 
 export default function Scene() {
     return (
-        <Canvas camera={{ position: [0, 0, 100] }}>
+        <Canvas camera={{ position: [0, 0, 50] }}>
             <Suspense fallback={null}>
-                <Physics gravity={[0, -100, 0]}>
+                <Physics gravity={[0, -300, 0]}>
                     <OrbitControls />
                     <Dice />
 
@@ -23,10 +23,10 @@ export default function Scene() {
                     <RigidBody type="fixed" position={[0, -10, 0]}>
                         <CuboidCollider
                             args={[5000, 0.5, 5000]}
-                            restitution={0.85}
+                            restitution={0.2}
                             friction={0.45}
                         />
-                        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow scale={100}>
+                        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow scale={20}>
                             <planeGeometry args={[100, 100]} />
                             <meshStandardMaterial color="white" side={DoubleSide} />
                         </mesh>
