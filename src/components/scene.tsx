@@ -15,6 +15,7 @@ export default function Scene() {
 
     return (
         <Canvas
+            dpr={[0.5, 1]}
             shadows
             camera={{
                 position: [0, 80, 100],
