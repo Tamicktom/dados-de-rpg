@@ -8,6 +8,6 @@ export function Dice() {
     const { scene } = useGLTF(DICE_URL);
 
     return (
-        <primitive object={scene} />
+        <primitive object={scene} castShadow receiveShadow />
     );
 }
