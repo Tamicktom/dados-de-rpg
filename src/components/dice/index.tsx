@@ -5,7 +5,7 @@ import { useGLTF } from "@react-three/drei";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { RigidBody, type RapierRigidBody } from "@react-three/rapier";
 import { RigidBodyType } from "@dimforge/rapier3d-compat";
-import { Plane, Raycaster, Vector2, Vector3 } from "three";
+import { Mesh, Plane, Raycaster, Vector2, Vector3 } from "three";
 import type { Camera } from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 
@@ -93,7 +93,16 @@ export function Dice(props: DiceProps) {
     const orbitControlsRef = props.orbitControlsRef;
 
     const gltf = useGLTF(DICE_URL);
-    const clonedScene = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
+    const clonedScene = useMemo(() => {
+        const root = gltf.scene.clone(true);
+        root.traverse((child) => {
+            if (child instanceof Mesh) {
+                child.castShadow = true;
+                child.receiveShadow = true;
+            }
+        });
+        return root;
+    }, [gltf.scene]);
 
     const rigidBodyRef = useRef<RapierRigidBody | null>(null);
     const dragViewPlaneRef = useRef(new Plane());
